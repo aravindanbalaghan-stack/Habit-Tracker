@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ember-trail-v1';
+const CACHE_NAME = 'starbound-v2';
 const APP_SHELL = [
   './index.html',
   './manifest.json',
