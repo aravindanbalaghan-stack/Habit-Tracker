@@ -56,7 +56,7 @@
     overflow-x: hidden;
   }
   .stars-layer{
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
     background-image:
       radial-gradient(1.6px 1.6px at 8% 18%, #fff, transparent),
       radial-gradient(1.2px 1.2px at 22% 62%, #fff, transparent),
@@ -74,6 +74,24 @@
     background-size: 380px 420px;
     opacity: 0.55;
   }
+  .aurora-layer{
+    position: fixed; inset: -10%; z-index: -3; pointer-events: none; filter: blur(60px); opacity: 0.65;
+  }
+  .aurora-blob{
+    position: absolute; border-radius: 50%;
+    animation: driftBlob 26s ease-in-out infinite;
+  }
+  .aurora-blob.b1{ width: 46vw; height: 46vw; top: -12%; left: -8%; background: radial-gradient(circle, rgba(139,92,246,0.55), transparent 70%); animation-duration: 30s; }
+  .aurora-blob.b2{ width: 40vw; height: 40vw; top: 4%; right: -10%; background: radial-gradient(circle, rgba(244,114,182,0.4), transparent 70%); animation-duration: 24s; animation-delay: -6s; }
+  .aurora-blob.b3{ width: 44vw; height: 44vw; bottom: -16%; left: 18%; background: radial-gradient(circle, rgba(34,211,238,0.32), transparent 70%); animation-duration: 34s; animation-delay: -12s; }
+  @keyframes driftBlob{
+    0%,100%{ transform: translate(0,0) scale(1); }
+    33%{ transform: translate(4%, 5%) scale(1.08); }
+    66%{ transform: translate(-3%, -4%) scale(0.95); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .aurora-blob, .twinkle{ animation: none !important; }
+  }
   .twinkle{
     position: fixed; border-radius: 50%; background: #fff; pointer-events:none; z-index:-1;
     animation: twinkle 3.6s ease-in-out infinite;
@@ -82,52 +100,82 @@
   .wrap{ max-width: 1040px; margin: 0 auto; position: relative; z-index: 1; }
 
   /* Header */
+  .hero-panel{
+    position: relative;
+    padding: 38px 6px 8px;
+  }
+  .hero-quotemark{
+    position: absolute; top: -18px; left: -10px; font-family: var(--font-display);
+    font-size: 130px; color: rgba(139,92,246,0.16); line-height:1; user-select:none; pointer-events:none;
+    z-index:-1;
+  }
   .eyebrow{
     font-family: var(--font-mono);
     font-size: 12px;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--nova-2);
-    margin: 0 0 10px;
-    display:flex; align-items:center; gap:8px;
+    margin: 0 0 16px;
+    display:flex; align-items:center; gap:10px;
   }
-  .eyebrow::before{ content:''; width:16px; height:1px; background: var(--nova-grad); }
+  .eyebrow::before{ content:''; width:22px; height:1px; background: var(--nova-grad); }
+  .eyebrow .spark{ font-size: 13px; }
+  .reminders-btn{
+    display:flex; align-items:center; gap:6px;
+    background: var(--card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border); color: var(--text-dim);
+    font-family: var(--font-body); font-size: 12px; font-weight:600;
+    padding: 8px 13px; border-radius: 999px; cursor:pointer; transition: all .18s ease;
+  }
+  .reminders-btn:hover{ border-color: var(--border-strong); color: var(--text); }
+  .reminders-btn.on{
+    color: var(--text);
+    border-color: transparent;
+    background: linear-gradient(var(--card), var(--card)) padding-box, var(--nova-grad) border-box;
+    border: 1px solid transparent;
+  }
   h1{
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(32px, 5vw, 48px);
-    line-height: 1.05;
-    margin: 0 0 10px;
+    font-size: clamp(30px, 4.6vw, 46px);
+    line-height: 1.15;
+    margin: 0 0 14px;
     letter-spacing: -0.01em;
+    max-width: 720px;
   }
-  h1 em{ font-style: italic; font-weight: 400; color: var(--text-dim); }
+  h1 em{
+    font-style: italic; font-weight: 500;
+    background: var(--nova-grad);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
   .sub{
     color: var(--text-dim);
-    font-size: 15px;
-    max-width: 480px;
-    line-height: 1.5;
-    margin: 0 0 28px;
+    font-size: 15.5px;
+    max-width: 500px;
+    line-height: 1.6;
+    margin: 0 0 32px;
   }
 
   /* Stats strip */
   .stats{
     display:grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    overflow:hidden;
-    margin-bottom: 32px;
+    gap: 12px;
+    margin-bottom: 34px;
   }
   .stat{
-    background: var(--bg-soft);
+    background: var(--card);
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px 18px 16px;
+    transition: border-color .2s ease, transform .2s ease;
   }
+  .stat:hover{ border-color: var(--border-strong); transform: translateY(-2px); }
+  .stat-icon{ font-size: 15px; margin-bottom: 8px; opacity: 0.85; }
   .stat-num{
     font-family: var(--font-mono);
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 600;
     background: var(--nova-grad);
     -webkit-background-clip: text;
@@ -222,11 +270,18 @@
     border-radius: var(--radius-lg);
     padding: 26px 26px 22px;
     position: relative;
-    transition: border-color .2s ease, padding .2s ease;
+    transition: border-color .25s ease, padding .2s ease, box-shadow .25s ease, transform .25s ease;
     box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    animation: cardRise .5s ease backwards;
   }
+  @keyframes cardRise{ from{ opacity:0; transform: translateY(10px); } to{ opacity:1; transform: translateY(0); } }
   .grid.compact .card{ padding: 16px 16px 14px; }
-  .card:hover{ border-color: var(--border-strong); }
+  .card:hover{
+    border-color: rgba(139,92,246,0.45);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.32), 0 0 0 1px rgba(139,92,246,0.12), 0 0 40px rgba(139,92,246,0.14);
+    transform: translateY(-2px);
+  }
+  @media (prefers-reduced-motion: reduce){ .card{ animation: none; } }
   .card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
   .card-title{ display:flex; align-items:center; gap:12px; min-width:0; }
   .card-icon{
@@ -390,8 +445,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 </head>
 <body>
+<div class="aurora-layer">
+  <div class="aurora-blob b1"></div>
+  <div class="aurora-blob b2"></div>
+  <div class="aurora-blob b3"></div>
+</div>
 <div class="stars-layer"></div>
 <div id="authGate" class="overlay open" style="z-index:300;">
   <div class="modal" style="max-width:380px; text-align:center;">
@@ -407,15 +468,23 @@
 
 <div class="wrap">
   <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
-    <div class="eyebrow">Starbound</div>
-    <div id="userBadge" style="display:none; align-items:center; gap:8px; font-size:12.5px; color:var(--text-dim); cursor:pointer;" title="Sign out">
-      <img id="userAvatar" src="" style="width:24px; height:24px; border-radius:50%;">
-      <span id="userName"></span>
-      <span style="color:var(--text-faint);">· sign out</span>
+    <div class="eyebrow"><span class="spark">✦</span> Starbound</div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <button id="remindersBtn" class="reminders-btn" title="Daily reminders">
+        <span id="remindersIcon">🔔</span> <span id="remindersLabel">Reminders</span>
+      </button>
+      <div id="userBadge" style="display:none; align-items:center; gap:8px; font-size:12.5px; color:var(--text-dim); cursor:pointer;" title="Sign out">
+        <img id="userAvatar" src="" style="width:24px; height:24px; border-radius:50%;">
+        <span id="userName"></span>
+        <span style="color:var(--text-faint);">· sign out</span>
+      </div>
     </div>
   </div>
-  <h1>&ldquo;You can&rsquo;t put a limit on anything.<br/>The more you dream, <em>the farther you get.</em>&rdquo;</h1>
-  <p class="sub"><span style="color:var(--nova-2); font-weight:600;">— Michael Phelps</span> &nbsp;·&nbsp; Confirm each habit daily, send your streak into orbit, and land the reward waiting among the stars.</p>
+  <div class="hero-panel">
+    <div class="hero-quotemark">&ldquo;</div>
+    <h1 id="quoteText">&ldquo;You can&rsquo;t put a limit on anything.<br/>The more you dream, <em>the farther you get.</em>&rdquo;</h1>
+    <p class="sub"><span id="quoteAuthor" style="color:var(--nova-2); font-weight:600;">— Michael Phelps</span> &nbsp;·&nbsp; Confirm each habit daily, send your streak into orbit, and land the reward waiting among the stars.</p>
+  </div>
 
   <div class="stats" id="stats"></div>
 
@@ -486,6 +555,33 @@
 <script>
 const ICONS = ['🔥','📚','🏃','💧','🧘','✍️','🎯','💪','🌱','🎨','🎸','☀️','🧹','💤','🥗','🧠'];
 const REWARD_ICONS = ['🏆','🎁','🍕','🎮','🍿','☕','👟','🎬','🛍️','🧁','🕹️','📀','🏅','✨'];
+
+const QUOTES = [
+  { text: "You can&rsquo;t put a limit on anything. The more you dream, <em>the farther you get.</em>", author: "Michael Phelps" },
+  { text: "I try not to focus on winning, I focus on <em>the process</em> of getting there.", author: "Michael Phelps" },
+  { text: "The atmosphere, the amount of people. It&rsquo;s just <em>get up and go</em>.", author: "Michael Phelps" },
+  { text: "It&rsquo;s always fun to do something that people say <em>can&rsquo;t be done</em>.", author: "Michael Phelps" },
+  { text: "If you want to be the best, you have to <em>do things other people aren&rsquo;t willing to do.</em>", author: "Michael Phelps" },
+  { text: "Every day you waste is a day you cannot get back. <em>I never give up on a challenge.</em>", author: "Michael Phelps" },
+  { text: "There&rsquo;s going to be obstacles and adversity, no matter what you do. <em>You just have to keep pushing.</em>", author: "Michael Phelps" },
+  { text: "You have to <em>train your mind</em> like you train your body.", author: "Michael Phelps" },
+  { text: "Once you&rsquo;ve done the work, <em>you should dream big.</em>", author: "Michael Phelps" },
+  { text: "I want to test the limits of <em>what&rsquo;s possible</em>.", author: "Michael Phelps" }
+];
+
+function dayOfYear(d){
+  const start = new Date(d.getFullYear(), 0, 0);
+  const diff = d - start;
+  return Math.floor(diff / 86400000);
+}
+
+function applyDailyQuote(){
+  const q = QUOTES[dayOfYear(new Date()) % QUOTES.length];
+  const titleEl = document.getElementById('quoteText');
+  const authorEl = document.getElementById('quoteAuthor');
+  if(titleEl) titleEl.innerHTML = `&ldquo;${q.text}&rdquo;`;
+  if(authorEl) authorEl.textContent = `— ${q.author}`;
+}
 
 let state = { habits: [] };
 let editingId = null;
@@ -587,6 +683,7 @@ function initAuth(){
       document.getElementById('userAvatar').src = user.photoURL || '';
       document.getElementById('userName').textContent = user.displayName || user.email || 'Signed in';
       loadState();
+      syncReminderButtonState();
     } else {
       document.getElementById('userBadge').style.display = 'none';
       showAuthGate(true);
@@ -606,6 +703,70 @@ function initAuth(){
     firebase.auth().signOut();
   });
 }
+
+/* ---------- Push notifications (Firebase Cloud Messaging) ----------
+   Replace this with YOUR project's Web Push certificate key pair from
+   Firebase console -> Project settings -> Cloud Messaging -> Web configuration
+   -> Generate key pair. */
+const VAPID_KEY = "YOUR_VAPID_PUBLIC_KEY";
+
+function syncReminderButtonState(){
+  const btn = document.getElementById('remindersBtn');
+  const label = document.getElementById('remindersLabel');
+  if(!btn) return;
+  const hasNotif = 'Notification' in window;
+  const on = hasNotif && localStorage.getItem('starbound-reminders-on') === 'true' && Notification.permission === 'granted';
+  btn.classList.toggle('on', on);
+  label.textContent = on ? 'Reminders on' : 'Reminders';
+}
+
+async function enableReminders(){
+  if(!('Notification' in window)){
+    alert('This browser does not support notifications.');
+    return;
+  }
+  if(!firebaseReady || !currentUser){
+    alert('Sign in first, then enable reminders.');
+    return;
+  }
+  try{
+    const permission = await Notification.requestPermission();
+    if(permission !== 'granted'){
+      alert('Notifications are blocked. Enable them for this site in your browser settings to get reminders.');
+      return;
+    }
+    const registration = await navigator.serviceWorker.register('firebase-messaging-sw.js');
+    const messaging = firebase.messaging();
+    const token = await messaging.getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: registration });
+    if(!token){
+      alert('Could not get a notification token. Please try again.');
+      return;
+    }
+    await db.collection('users').doc(currentUser.uid).set({
+      fcmTokens: firebase.firestore.FieldValue.arrayUnion(token)
+    }, { merge: true });
+    localStorage.setItem('starbound-reminders-on', 'true');
+    syncReminderButtonState();
+  }catch(e){
+    console.error('Enabling reminders failed', e);
+    alert('Something went wrong turning on reminders. Please try again.');
+  }
+}
+
+function disableReminders(){
+  localStorage.setItem('starbound-reminders-on', 'false');
+  syncReminderButtonState();
+  // Token stays registered server-side; this just stops this device from
+  // being treated as "opted in" in the UI. To fully revoke, the token
+  // would need to be removed from Firestore and unregistered.
+}
+
+document.getElementById('remindersBtn').addEventListener('click', ()=>{
+  const isOn = ('Notification' in window) && localStorage.getItem('starbound-reminders-on') === 'true' && Notification.permission === 'granted';
+  if(isOn) disableReminders();
+  else enableReminders();
+});
+syncReminderButtonState();
 
 function computeStreak(habit){
   let streak = 0;
@@ -648,10 +809,10 @@ function renderStats(){
   const longest = habits.reduce((m,h)=> Math.max(m, computeStreak(h)), 0);
   const rewards = habits.reduce((s,h)=> s + Math.floor(computeStreak(h)/h.target), 0);
   host.innerHTML = `
-    <div class="stat"><div class="stat-num">${habits.length}</div><div class="stat-label">Habits</div></div>
-    <div class="stat"><div class="stat-num">${active}</div><div class="stat-label">Active streaks</div></div>
-    <div class="stat"><div class="stat-num">${longest}</div><div class="stat-label">Longest streak</div></div>
-    <div class="stat"><div class="stat-num">${rewards}</div><div class="stat-label">Rewards earned</div></div>
+    <div class="stat"><div class="stat-icon">🌌</div><div class="stat-num">${habits.length}</div><div class="stat-label">Habits</div></div>
+    <div class="stat"><div class="stat-icon">🔭</div><div class="stat-num">${active}</div><div class="stat-label">Active streaks</div></div>
+    <div class="stat"><div class="stat-icon">☄️</div><div class="stat-num">${longest}</div><div class="stat-label">Longest streak</div></div>
+    <div class="stat"><div class="stat-icon">🪐</div><div class="stat-num">${rewards}</div><div class="stat-label">Rewards earned</div></div>
   `;
 }
 
@@ -681,16 +842,17 @@ function renderGrid(){
       </div>`;
     return;
   }
-  host.innerHTML = `<div class="grid ${gridSize === 'compact' ? 'compact' : ''}">${state.habits.map(renderCard).join('')}</div>`;
+  host.innerHTML = `<div class="grid ${gridSize === 'compact' ? 'compact' : ''}">${state.habits.map((h,i)=>renderCard(h,i)).join('')}</div>`;
 }
 
-function renderCard(habit){
+function renderCard(habit, index){
   const { streak, positionInCycle, unlocked } = cycleInfo(habit);
   const best = bestStreak(habit);
   const doneToday = !!habit.completions[todayStr()];
   const trailSvg = buildTrailSvg(habit, positionInCycle, unlocked);
+  const delay = Math.min((index||0) * 0.06, 0.4);
   return `
-  <div class="card">
+  <div class="card" style="animation-delay:${delay}s;">
     <div class="card-top">
       <div class="card-title">
         <div class="card-icon">${habit.icon}</div>
@@ -1000,6 +1162,7 @@ function spawnTwinkles(){
   }
 }
 spawnTwinkles();
+applyDailyQuote();
 
 initAuth();
 
